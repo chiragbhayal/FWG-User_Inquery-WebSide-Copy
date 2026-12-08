@@ -10,13 +10,6 @@
   --lime: #99C229;
   --deep: #4E680A;
   --tint: #F2F7E2;
-  --red: #D92D3A;
-  --red-hover: #BA212D;
-  --red-deep: #9F1220;
-  --red-tint: #FFF1F2;
-  --red-tint-2: #FFE4E6;
-  --red-border: rgba(217, 45, 58, 0.28);
-  --shadow-red: 0 10px 26px -8px rgba(217, 45, 58, 0.36);
   --line: #E3E9DF;
   --line2: #C9D4C5;
   --dark2: #F2F5EE;
@@ -110,16 +103,16 @@ a:hover {
 }
 
 .btn-primary {
-  background: var(--red);
-  color: #FFFFFF;
-  box-shadow: var(--shadow-red);
+  background: #99C229;
+  color: var(--ink);
+  box-shadow: var(--shadow-volt);
 }
 
 .btn-primary:hover {
-  background: var(--red-hover);
-  color: #FFFFFF;
-  border-color: rgba(159, 18, 32, 0.35);
-  box-shadow: 0 12px 28px -6px rgba(217, 45, 58, 0.48);
+  background: #A7CF37;
+  color: var(--ink);
+  border-color: rgba(78, 104, 10, 0.25);
+  box-shadow: 0 12px 28px -6px rgba(153, 194, 41, 0.58);
 }
 
 .btn-dark {
@@ -143,9 +136,8 @@ a:hover {
 }
 
 .btn-ghost:hover {
-  border-color: var(--volt);
-  background: var(--bg-tint);
-  color: var(--ink);
+  border-color: var(--ink);
+  background: var(--bg-soft);
 }
 
 .btn-lg {
@@ -386,9 +378,9 @@ header.top {
   background: var(--bg);
   overflow: hidden;
   background-image:
-    radial-gradient(circle at 86% 12%, rgba(153, 194, 41, 0.14) 0%, transparent 44%),
-    radial-gradient(circle at 12% 84%, rgba(217, 45, 58, 0.06) 0%, transparent 48%),
-    radial-gradient(circle at 52% 52%, rgba(255, 255, 255, 0.92) 0%, transparent 60%);
+    radial-gradient(circle at 100% 0%, rgba(153, 194, 41, 0.06) 0%, transparent 44%),
+    radial-gradient(circle at 14% 82%, rgba(153, 194, 41, 0.13) 0%, transparent 52%),
+    radial-gradient(circle at 52% 52%, rgba(255, 255, 255, 0.9) 0%, transparent 60%);
 }
 
 .hero {
@@ -417,7 +409,7 @@ header.top {
   padding: 9px 18px;
   border-radius: 999px;
   background: #FFFFFF;
-  border: 1px solid var(--red-border);
+  border: 1px solid var(--line);
   box-shadow: var(--shadow-sm);
   color: var(--deep);
   font-family: 'Sora', sans-serif;
@@ -431,8 +423,8 @@ header.top {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--red);
-  box-shadow: 0 0 0 4px rgba(217, 45, 58, 0.2);
+  background: var(--volt-2);
+  box-shadow: 0 0 0 4px rgba(153, 194, 41, 0.24);
   animation: livePulse 2s ease-in-out infinite;
 }
 
@@ -842,10 +834,6 @@ header.top {
   border-radius: 999px;
 }
 
-.bar-light.is-red i {
-  background: linear-gradient(90deg, var(--red-deep) 0%, var(--red) 100%);
-}
-
 .legend-pill {
   display: inline-flex;
   align-items: center;
@@ -937,9 +925,9 @@ header.top {
 }
 
 .stp.on .n {
-  background: var(--red);
-  border-color: var(--red-deep);
-  color: #FFFFFF;
+  background: var(--volt);
+  border-color: var(--deep);
+  color: var(--ink);
 }
 
 .stp.done {
@@ -1032,7 +1020,7 @@ header.top {
   left: 14px;
   padding: 2px 10px;
   border-radius: 999px;
-  background: var(--red);
+  background: var(--deep);
   color: #FFFFFF;
   font-family: 'Sora', sans-serif;
   font-size: 9.5px;
@@ -1919,10 +1907,6 @@ footer {
   background: var(--volt-2);
 }
 
-.marquee-item:nth-child(even) i {
-  background: var(--red);
-}
-
 /* Video Showcase Reel (HowItWorks / Experience) */
 .video-layout {
   display: grid;
@@ -2056,7 +2040,7 @@ footer {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: var(--red);
+  background: var(--volt);
   animation: livePulse 1.6s ease-in-out infinite;
 }
 
@@ -2319,18 +2303,12 @@ footer {
   white-space: nowrap;
 }
 
-.included-bento-badge.is-red {
-  background: var(--red-tint);
-  border-color: var(--red-border);
-  color: var(--red-deep);
-}
-
 .included-bento-step {
   margin-left: auto;
   font-family: 'Sora', sans-serif;
   font-size: 11px;
   font-weight: 700;
-  color: rgba(217, 45, 58, 0.72);
+  color: rgba(78, 104, 10, 0.52);
   letter-spacing: 0.04em;
 }
 
@@ -2391,14 +2369,14 @@ footer {
 }
 
 .index-item:hover {
-  border-top-color: var(--red);
+  border-top-color: var(--deep);
 }
 
 .index-num {
   font-family: 'Sora', sans-serif;
   font-size: 28px;
   font-weight: 800;
-  color: rgba(217, 45, 58, 0.55);
+  color: rgba(78, 104, 10, 0.38);
   line-height: 1;
   min-width: 42px;
 }
@@ -2487,15 +2465,15 @@ details.faq-hairline summary::after {
   width: 30px;
   height: 30px;
   border-radius: 50%;
-  background: var(--red-tint);
-  border: 1px solid var(--red-border);
+  background: var(--bg-soft);
+  border: 1px solid var(--line);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
   font-size: 18px;
   font-weight: 700;
-  color: var(--red-deep);
+  color: var(--deep);
   transition: transform 0.2s ease, background-color 0.2s ease;
 }
 
@@ -2503,7 +2481,6 @@ details.faq-hairline[open] summary::after {
   content: "–";
   background: var(--bg-tint);
   border-color: var(--volt-2);
-  color: var(--deep);
 }
 
 details.faq-hairline p {

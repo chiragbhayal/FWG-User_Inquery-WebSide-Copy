@@ -143,7 +143,7 @@ export default function HowItWorks() {
           <div className="timeline-panel">
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
               <h3 style={{ margin: 0, fontSize: '19px', color: 'var(--ink)' }}>Your 45 minutes, station by station</h3>
-              <span className="mini-tag" style={{ background: 'var(--red-tint)', color: 'var(--red-deep)', borderColor: 'var(--red-border)' }}>
+              <span className="mini-tag" style={{ background: 'var(--bg-tint)', color: 'var(--deep)', borderColor: 'rgba(153, 194, 41, 0.4)' }}>
                 Fasting first
               </span>
             </div>
@@ -161,20 +161,11 @@ export default function HowItWorks() {
                     key={index}
                     style={
                       isHighlighted
-                        ? { background: 'var(--red-tint)', paddingLeft: '10px', paddingRight: '10px' }
+                        ? { background: 'var(--bg-tint)', paddingLeft: '10px', paddingRight: '10px' }
                         : undefined
                     }
                   >
-                    <span
-                      className="timeline-time"
-                      style={
-                        isHighlighted
-                          ? { background: 'var(--red)', color: '#FFFFFF' }
-                          : undefined
-                      }
-                    >
-                      {st.time}
-                    </span>
+                    <span className="timeline-time">{st.time}</span>
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
                       <b style={{ fontSize: '14.5px', color: 'var(--ink)' }}>{st.name}</b>
                       <span style={{ fontSize: '13px', color: 'var(--muted)' }}>{st.desc}</span>

@@ -48,21 +48,20 @@ export default function StatsStrip() {
                 style={{
                   display: 'inline-flex',
                   alignItems: 'center',
-                  gap: '7px',
-                  padding: '7px 13px',
+                  gap: '6px',
+                  padding: '7px 12px',
                   borderRadius: '999px',
                   background: '#FFFFFF',
-                  border: '1px solid var(--red-border)',
+                  border: '1px solid rgba(78, 104, 10, 0.18)',
                   fontSize: '12.5px',
                   fontWeight: 600,
                   color: 'var(--ink)',
                   whiteSpace: 'nowrap'
                 }}
               >
-                <span style={{ width: '7px', height: '7px', borderRadius: '50%', background: 'var(--red)' }} aria-hidden="true" />
                 Need help choosing a package?
               </span>
-              <a className="btn btn-primary" href="tel:+918866842520" style={{ minHeight: '42px', padding: '0 18px', fontSize: '14px' }}>
+              <a className="btn btn-dark" href="tel:+918866842520" style={{ minHeight: '42px', padding: '0 18px', fontSize: '14px' }}>
                 Speak to our team →
               </a>
             </div>

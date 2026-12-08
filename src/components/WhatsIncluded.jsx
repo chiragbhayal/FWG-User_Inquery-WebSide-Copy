@@ -97,12 +97,7 @@ export default function WhatsIncluded() {
           <div style={{ padding: '28px 30px', display: 'flex', flexDirection: 'column', gap: '16px' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
               <span className="eyebrow">Lab + 1-on-1 Review</span>
-              <span
-                className="mini-tag"
-                style={{ background: 'var(--red-tint)', color: 'var(--red-deep)', borderColor: 'var(--red-border)' }}
-              >
-                Results in 24–48 hours
-              </span>
+              <span className="mini-tag" style={{ background: '#FFFFFF' }}>Results in 24–48 hours</span>
             </div>
             <h3 style={{ margin: 0, fontSize: '24px', lineHeight: 1.2 }}>
               Blood biomarkers + personal expert walkthrough
@@ -142,11 +137,7 @@ export default function WhatsIncluded() {
 
               <div className="included-bento-body">
                 <div className="included-bento-meta">
-                  {item.badge && (
-                    <span className={`included-bento-badge${item.badge === 'Included free' ? ' is-red' : ''}`}>
-                      {item.badge}
-                    </span>
-                  )}
+                  {item.badge && <span className="included-bento-badge">{item.badge}</span>}
                   <span className="included-bento-step">{item.step}</span>
                 </div>
 

@@ -100,12 +100,7 @@
 .health-hero-tests > a {
   font-size: 13px;
   font-weight: 700;
-  color: var(--red-deep);
   text-decoration: none;
-}
-
-.health-hero-tests > a:hover {
-  color: var(--red);
 }
 
 .health-hero-benefits {
@@ -155,6 +150,28 @@
   color: var(--muted);
 }
 
+.hero.health-landing-hero .health-hero-preview {
+  align-self: center;
+  width: 100%;
+  max-width: 520px;
+  min-width: 0;
+  margin: 0;
+}
+
+.hero.health-landing-hero .health-blood-package-preview {
+  padding-bottom: 0;
+}
+
+.health-blood-package-preview .health-package-graphic {
+  aspect-ratio: auto;
+}
+
+.health-blood-package-preview .health-package-graphic img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
 .health-packages {
   padding: 32px 0 24px;
   background: var(--bg-soft);
@@ -180,15 +197,6 @@
   border: 1px solid var(--line2);
   background: #FFFFFF;
   box-shadow: var(--shadow-sm);
-  color: var(--ink);
-  text-decoration: none;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.health-package-card:hover,
-.health-package-card:focus-visible {
-  border-color: var(--deep);
-  box-shadow: var(--shadow-md);
 }
 
 .health-package-card.is-popular {
@@ -202,12 +210,11 @@
   left: 24px;
   padding: 7px 14px;
   border-radius: 999px;
-  background: var(--red);
-  color: #FFFFFF;
+  background: var(--volt);
+  color: var(--ink);
   font-size: 10px;
   font-weight: 800;
   letter-spacing: 0.06em;
-  box-shadow: 0 6px 16px -6px rgba(217, 45, 58, 0.55);
 }
 
 .health-package-top {
