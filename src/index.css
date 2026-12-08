@@ -372,47 +372,48 @@ header.top {
   background: var(--bg-tint);
 }
 
-/* Warm-Light Editorial Hero with Soft Gen-Z Aura */
+/* Spacious hero with a soft lime glow. */
 .hero-stage {
   position: relative;
   background: var(--bg);
   overflow: hidden;
   background-image:
-    radial-gradient(circle at 80% 18%, rgba(153, 194, 41, 0.22) 0%, transparent 44%),
-    radial-gradient(circle at 14% 82%, rgba(153, 194, 41, 0.12) 0%, transparent 42%),
+    radial-gradient(circle at 100% 0%, rgba(153, 194, 41, 0.06) 0%, transparent 44%),
+    radial-gradient(circle at 14% 82%, rgba(153, 194, 41, 0.13) 0%, transparent 52%),
     radial-gradient(circle at 52% 52%, rgba(255, 255, 255, 0.9) 0%, transparent 60%);
 }
 
 .hero {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.88fr);
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  max-width: 1440px;
   gap: 48px;
   align-items: center;
-  padding-top: 48px;
-  padding-bottom: 44px;
+  padding: 32px clamp(24px, 6.35vw, 53px) 52px;
 }
 
 .hero-l {
   min-width: 0;
+  max-width: 728px;
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 24px;
 }
 
 .badge-live {
   display: inline-flex;
   align-self: flex-start;
   align-items: center;
-  gap: 9px;
-  padding: 7px 14px;
+  gap: 11px;
+  padding: 9px 18px;
   border-radius: 999px;
   background: #FFFFFF;
   border: 1px solid var(--line);
   box-shadow: var(--shadow-sm);
   color: var(--deep);
   font-family: 'Sora', sans-serif;
-  font-size: 11.5px;
+  font-size: 14px;
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -434,7 +435,7 @@ header.top {
 
 .hero h1 {
   margin: 0;
-  font-size: clamp(38px, 5.2vw, 58px);
+  font-size: clamp(38px, 8.7vw, 72px);
   line-height: 1.03;
   font-weight: 800;
   letter-spacing: -0.032em;
@@ -449,29 +450,42 @@ header.top {
 
 .hero p.lead {
   margin: 0;
-  font-size: 17.5px;
+  font-size: 22px;
   line-height: 1.62;
   color: var(--muted);
-  max-width: 540px;
+  max-width: 675px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.hero-actions .btn {
+  min-height: 68px;
+  padding: 0 35px;
+  gap: 12px;
+  font-size: 19px;
 }
 
 .ticks-light {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  padding-top: 4px;
+  gap: 10px;
+  padding-top: 6px;
 }
 
 .ticks-light span {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 7px 12px;
+  gap: 8px;
+  padding: 9px 15px;
   border-radius: 999px;
   background: #FFFFFF;
   border: 1px solid var(--line);
   box-shadow: var(--shadow-sm);
-  font-size: 13px;
+  font-size: 16px;
   font-weight: 600;
   color: var(--text2);
 }
@@ -1465,13 +1479,15 @@ footer {
 }
 
 /* Responsive Breakpoints */
-@media (max-width: 980px) {
+@media (max-width: 1199px) {
   .hero {
     grid-template-columns: 1fr;
+    max-width: 834px;
     gap: 36px;
-    padding-top: 36px;
   }
+}
 
+@media (max-width: 980px) {
   .bento-included {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1543,6 +1559,42 @@ footer {
 }
 
 @media (max-width: 600px) {
+  .hero-l {
+    gap: 20px;
+  }
+
+  .hero .badge-live {
+    max-width: 100%;
+    font-size: 10px;
+    letter-spacing: 0.035em;
+    padding: 8px 12px;
+  }
+
+  .badge-live i {
+    flex-shrink: 0;
+  }
+
+  .hero p.lead {
+    font-size: 18px;
+  }
+
+  .hero-actions {
+    width: 100%;
+    gap: 12px;
+  }
+
+  .hero-actions .btn {
+    flex: 1 1 220px;
+    min-height: 56px;
+    padding: 0 24px;
+    font-size: 16px;
+  }
+
+  .ticks-light span {
+    font-size: 13px;
+    padding: 8px 12px;
+  }
+
   .volt-band-inner {
     display: block;
     padding: 20px 20px 18px;

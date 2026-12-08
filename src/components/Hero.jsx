@@ -18,7 +18,7 @@ export default function Hero() {
           </span>
 
           <h1>
-            Know your <span>Health Score</span> in just 45 minutes.
+            Your health, <span>decoded</span> in just 45 minutes.
           </h1>
 
           <p className="lead">
@@ -26,7 +26,7 @@ export default function Hero() {
             You get your personal Health Report Card, explained by our experts. Packages start at ₹999.
           </p>
 
-          <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
+          <div className="hero-actions">
             <a className="btn btn-primary btn-lg" href="#book">
               Book my slot
               <svg
