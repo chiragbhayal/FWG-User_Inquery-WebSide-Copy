@@ -3,7 +3,7 @@ import { SCORE_BREAKDOWN } from '../data/constants';
 import { useReveal } from '../hooks/useReveal';
 
 export default function ReportCardBreakdown() {
-  const [ref, visible] = useReveal(0.2);
+  const [ref, visible] = useReveal();
 
   return (
     <section id="report" className="sec-light">

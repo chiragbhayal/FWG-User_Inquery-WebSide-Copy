@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 
 /**
- * Observes when an element enters the viewport to trigger CSS reveal/animation states once.
+ * Reveals sections just before they enter the viewport, regardless of their height.
  */
-export function useReveal(threshold = 0.14) {
+export function useReveal() {
   const ref = useRef(null);
   const [visible, setVisible] = useState(() => typeof IntersectionObserver === 'undefined');
 
@@ -18,12 +18,12 @@ export function useReveal(threshold = 0.14) {
           observer.disconnect();
         }
       },
-      { threshold }
+      { threshold: 0, rootMargin: '0px 0px 120px 0px' }
     );
 
     observer.observe(el);
     return () => observer.disconnect();
-  }, [threshold, visible]);
+  }, [visible]);
 
   return [ref, visible];
 }
