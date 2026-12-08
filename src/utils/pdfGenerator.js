@@ -22,6 +22,9 @@ export function createHealthScorePDF(data = {}) {
   const leftMargin = 12;
   const rightMargin = 12;
   const contentWidth = pageWidth - leftMargin - rightMargin; // 186mm
+  const registeredParticipants = data.participants?.length
+    ? data.participants
+    : [{ person: 1, name: data.name, phone: data.phone, email: data.email }];
 
   // ----------------------------------------------------
   // 1. TOP HEADER & LOGO (Left side)
@@ -149,7 +152,8 @@ export function createHealthScorePDF(data = {}) {
       ['2', 'Mobile Number', data.phone || '-', 'Verified Active Contact'],
       ['3', 'Email Address', data.email || '-', 'Digital Report Recipient'],
       ['4', 'Branch', data.branch || '-', 'Assigned Clinical Testing Center'],
-      ['5', 'Date & Slot', `${data.dateLabel || data.date || '-'} | ${data.slot || '-'}`, '45-Minute Fasting Appointment']
+      ['5', 'Date & Slot', `${data.dateLabel || data.date || '-'} | ${data.slot || '-'}`, '45-Minute Fasting Appointment'],
+      ['6', 'Package', `${data.packageLabel || 'Health Check'} | ${registeredParticipants.length} ${registeredParticipants.length === 1 ? 'person' : 'people'}`, data.packageAmount ? `Total paid: INR ${data.packageAmount}` : 'See booking confirmation']
     ],
     columnStyles: {
       0: { cellWidth: 10, halign: 'center' },
@@ -159,6 +163,24 @@ export function createHealthScorePDF(data = {}) {
     }
   });
 
+  currentY = doc.lastAutoTable.finalY + 3.2;
+
+  drawSectionTitle('REGISTERED PARTICIPANTS', currentY);
+  currentY += 1.8;
+  autoTable(doc, {
+    ...commonTableStyles,
+    startY: currentY,
+    head: [['Person', 'Full Name', 'Mobile Number', 'Email Address']],
+    body: registeredParticipants.map((person, index) => [
+      String(index + 1), person.name || '-', person.phone || '-', person.email || '-'
+    ]),
+    columnStyles: {
+      0: { cellWidth: 14, halign: 'center' },
+      1: { cellWidth: 58 },
+      2: { cellWidth: 36 },
+      3: { cellWidth: 78 }
+    }
+  });
   currentY = doc.lastAutoTable.finalY + 3.2;
 
   // ----------------------------------------------------

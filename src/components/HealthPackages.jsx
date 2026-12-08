@@ -18,7 +18,7 @@ export default function HealthPackages({ onSelect }) {
           {HEALTH_SCORE_PACKAGES.map((item) => {
             const savings = singlePrice * item.people - item.amount;
             return (
-              <article className={`health-package-card${item.popular ? ' is-popular' : ''}`} key={item.people}>
+              <a className={`health-package-card${item.popular ? ' is-popular' : ''}`} key={item.people} href="#book" onClick={() => onSelect(item.people)} aria-label={`Select ${item.label} Health Check for ${item.people} ${item.people === 1 ? 'person' : 'people'}`}>
                 {item.popular && <span className="health-package-popular">MOST POPULAR</span>}
                 <div className="health-package-top">
                   <span className="health-package-people" aria-hidden="true">{String(item.people).padStart(2, '0')}</span>
@@ -27,10 +27,10 @@ export default function HealthPackages({ onSelect }) {
                 <div className="health-package-price"><strong>₹{item.amount.toLocaleString('en-IN')}</strong><span>total package price</span></div>
                 <p className="health-package-saving">{savings > 0 ? `Save ₹${savings.toLocaleString('en-IN')} compared with individual bookings` : 'Your complete health check in one visit'}</p>
                 <ul>{FEATURES.map((feature) => <li key={feature}><span aria-hidden="true">✓</span>{feature}</li>)}</ul>
-                <a className={`btn ${item.popular ? 'btn-primary' : 'btn-ghost'}`} href="#book" onClick={() => onSelect(item.people)}>
+                <span className={`btn ${item.popular ? 'btn-primary' : 'btn-ghost'}`}>
                   Book for {item.people} {item.people === 1 ? 'person' : 'people'} <span aria-hidden="true">→</span>
-                </a>
-              </article>
+                </span>
+              </a>
             );
           })}
         </div>

@@ -100,7 +100,12 @@
 .health-hero-tests > a {
   font-size: 13px;
   font-weight: 700;
+  color: var(--red-deep);
   text-decoration: none;
+}
+
+.health-hero-tests > a:hover {
+  color: var(--red);
 }
 
 .health-hero-benefits {
@@ -150,108 +155,6 @@
   color: var(--muted);
 }
 
-.hero.health-landing-hero .health-hero-preview {
-  align-self: center;
-  width: 100%;
-  max-width: 520px;
-  min-width: 0;
-  margin: 0;
-}
-
-.health-hero-preview .health-preview-card {
-  margin: -64px 18px 0;
-  padding: 20px;
-  gap: 18px;
-}
-
-.health-preview-header {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: start;
-  gap: 12px;
-}
-
-.health-preview-summary {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-width: 0;
-}
-
-.health-preview-score {
-  position: relative;
-  flex-shrink: 0;
-  width: clamp(52px, 6vw, 76px);
-  aspect-ratio: 1;
-}
-
-.health-preview-score svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-.health-preview-score > span {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  color: var(--ink);
-  font: 800 clamp(21px, 2.2vw, 26px) 'Sora', sans-serif;
-  letter-spacing: -0.04em;
-}
-
-.health-preview-age {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  min-width: 0;
-}
-
-.health-preview-age > span {
-  color: var(--deep);
-  font-size: 9px;
-  font-weight: 800;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-}
-
-.health-preview-age strong {
-  color: var(--ink);
-  font-family: 'Sora', sans-serif;
-  font-size: clamp(14px, 1.4vw, 18px);
-  font-weight: 800;
-  line-height: 1.3;
-  letter-spacing: -0.03em;
-}
-
-.health-preview-age small {
-  color: #9A3412;
-  font-size: 11px;
-  font-weight: 700;
-  line-height: 1.4;
-}
-
-.health-preview-sample {
-  padding: 5px 8px;
-  border: 1px solid #C7DF90;
-  border-radius: 999px;
-  background: var(--bg-tint);
-  color: var(--deep);
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-}
-
-.health-preview-card .hero-hud-metrics {
-  padding-top: 16px;
-}
-
-.health-preview-card .hero-mini-stat b {
-  font-size: 12px;
-  white-space: nowrap;
-}
-
 .health-packages {
   padding: 32px 0 24px;
   background: var(--bg-soft);
@@ -277,6 +180,15 @@
   border: 1px solid var(--line2);
   background: #FFFFFF;
   box-shadow: var(--shadow-sm);
+  color: var(--ink);
+  text-decoration: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.health-package-card:hover,
+.health-package-card:focus-visible {
+  border-color: var(--deep);
+  box-shadow: var(--shadow-md);
 }
 
 .health-package-card.is-popular {
@@ -290,11 +202,12 @@
   left: 24px;
   padding: 7px 14px;
   border-radius: 999px;
-  background: var(--volt);
-  color: var(--ink);
+  background: var(--red);
+  color: #FFFFFF;
   font-size: 10px;
   font-weight: 800;
   letter-spacing: 0.06em;
+  box-shadow: 0 6px 16px -6px rgba(217, 45, 58, 0.55);
 }
 
 .health-package-top {
@@ -436,49 +349,6 @@
 
   .health-hero-copy {
     gap: 20px;
-  }
-
-  .health-hero-preview .health-preview-card {
-    margin: -40px 12px 0;
-    padding: 16px;
-  }
-
-  .health-preview-header {
-    gap: 8px;
-  }
-
-  .health-preview-summary {
-    gap: 10px;
-  }
-
-  .health-preview-score {
-    width: 56px;
-  }
-
-  .health-preview-age strong {
-    font-size: 15px;
-  }
-
-  .health-preview-age > span {
-    font-size: 8px;
-  }
-
-  .health-preview-age small {
-    font-size: 10px;
-  }
-
-  .health-preview-sample {
-    padding: 4px 6px;
-    font-size: 8px;
-  }
-
-  .health-preview-card .hero-mini-stat b {
-    font-size: 11px;
-    gap: 4px;
-  }
-
-  .health-preview-card .hero-mini-stat small {
-    font-size: 10px;
   }
 
   .hero.health-landing-hero h1 {

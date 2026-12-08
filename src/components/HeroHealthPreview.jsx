@@ -1,4 +1,5 @@
 import React from 'react';
+import './HeroHealthPreview.css';
 
 const SAMPLE_METRICS = [
   { name: 'HbA1c', value: '5.9%', color: '#D97706' },
@@ -9,12 +10,12 @@ const SAMPLE_METRICS = [
 export default function HeroHealthPreview() {
   return (
     <figure className="hero-visual health-hero-preview">
-      <div className="hero-photo-frame">
+      <div className="hero-photo-frame health-preview-photo">
         <img
-          src="/images/hero-blood-test.webp"
-          alt="Health specialist wearing gloves collecting a client's blood sample at a clinic"
-          width="1280"
-          height="859"
+          src="/images/hero-fitness-blood-check.webp"
+          alt="Blood sample collection with illustrated blood health and fitness test panels and a fitness blood package checklist"
+          width="1532"
+          height="1027"
           fetchPriority="high"
         />
       </div>
@@ -23,7 +24,7 @@ export default function HeroHealthPreview() {
         <div className="health-preview-header">
           <div className="health-preview-summary">
             <div className="health-preview-score">
-              <svg viewBox="0 0 132 132" role="img" aria-label="Sample Health Score: 78 out of 100">
+              <svg width="76" height="76" viewBox="0 0 132 132" role="img" aria-label="Sample Health Score: 78 out of 100">
                 <defs>
                   <linearGradient id="heroPreviewScoreGradient" x1="0%" y1="0%" x2="100%" y2="100%">
                     <stop offset="0%" stopColor="#4E680A" />

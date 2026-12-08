@@ -27,7 +27,7 @@ export default function ReportCardBreakdown() {
           </div>
 
           <div className="part">
-            <span className="k disp" style={{ background: 'var(--bg-tint)', color: 'var(--deep)', border: '1px solid rgba(153, 194, 41, 0.5)' }}>
+            <span className="k disp" style={{ background: 'var(--volt)', color: 'var(--ink)' }}>
               A
             </span>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
@@ -39,7 +39,7 @@ export default function ReportCardBreakdown() {
           </div>
 
           <div className="part">
-            <span className="k disp" style={{ background: 'var(--volt)', color: 'var(--ink)' }}>
+            <span className="k disp" style={{ background: 'var(--red)', color: '#FFFFFF' }}>
               B
             </span>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
@@ -62,13 +62,14 @@ export default function ReportCardBreakdown() {
           <div style={{ display: 'flex', flexDirection: 'column', gap: '15px' }}>
             {SCORE_BREAKDOWN.map((item, idx) => {
               const pct = Math.round((item.points / 35) * 100);
+              const isClinicalRed = item.name === 'Blood markers' || item.name === 'Vitals';
               return (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '7px' }} key={idx}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '14px' }}>
                     <span style={{ fontWeight: 600, color: 'var(--text2)' }}>{item.name}</span>
-                    <b className="disp" style={{ fontSize: '14px', color: 'var(--deep)' }}>{item.points} pts</b>
+                    <b className="disp" style={{ fontSize: '14px', color: isClinicalRed ? 'var(--red-deep)' : 'var(--deep)' }}>{item.points} pts</b>
                   </div>
-                  <div className="bar-light">
+                  <div className={`bar-light${isClinicalRed ? ' is-red' : ''}`}>
                     <i
                       style={{
                         width: visible ? `${pct}%` : '0%',
