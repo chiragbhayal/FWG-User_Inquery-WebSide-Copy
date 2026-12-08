@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Fitness with Gomzi · Rapid Fitness Transformer | Health Score 100</title>
+    <meta name="description" content="Get your free Health Score in 45 minutes: blood test, body composition scan, strength, stamina and posture check, with a personal Health Report Card. Adajan, Katargam and Vesu branches, Surat." />
+    <meta property="og:title" content="Fitness with Gomzi · Rapid Fitness Transformer | Health Score 100" />
+    <meta property="og:description" content="Blood test, body scan, strength, stamina and posture check with your personal Health Report Card. Fitness with Gomzi, Surat." />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#0B1210" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="shortcut icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Sora:wght@400;500;600;700;800&display=swap" />
+
+    <!-- Meta Pixel Code -->
+    <script>
+      !function(f,b,e,v,n,t,s)
+      {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+      n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];
+      s.parentNode.insertBefore(t,s)}(window, document,'script',
+      'https://connect.facebook.net/en_US/fbevents.js');
+      fbq('init', '3754610041381874');
+      fbq('track', 'PageView');
+    </script>
+    <!-- End Meta Pixel Code -->
+
+    <!-- FG Group visitor tracker: counts this visit anonymously (no name, phone, email or persistent id)
+         until the cookie banner is answered. "Accept All" turns this browser into a tracked visitor whose
+         visit summary (pages, device, browser storage) lands in the CRM marketing panel as a "Website
+         Visitor" lead; the booking form then adds the contact details to that same lead. "Reject All"
+         stops everything and wipes the visitor id. data-site maps to src/config/website-sources.js in fg-api. -->
+    <script src="%VITE_API_URL%/public/v1/visitor/tracker.js" data-site="fwg-health-score" defer></script>
+  </head>
+  <body>
+    <!-- Meta Pixel Noscript Fallback -->
+    <noscript>
+      <img height="1" width="1" style="display:none"
+        src="https://www.facebook.com/tr?id=3754610041381874&ev=PageView&noscript=1"
+        alt=""
+      />
+    </noscript>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

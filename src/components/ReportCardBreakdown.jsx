@@ -1,0 +1,102 @@
+import React from 'react';
+import { SCORE_BREAKDOWN } from '../data/constants';
+import { useReveal } from '../hooks/useReveal';
+
+export default function ReportCardBreakdown() {
+  const [ref, visible] = useReveal(0.2);
+
+  return (
+    <section id="report" className="sec-light">
+      <div
+        ref={ref}
+        className={`wrap reveal${visible ? ' is-in' : ''}`}
+        style={{
+          display: 'flex',
+          flexWrap: 'wrap',
+          gap: '44px',
+          alignItems: 'flex-start'
+        }}
+      >
+        <div style={{ flex: '1 1 420px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: '18px' }}>
+          <div className="sec-head">
+            <span className="eyebrow">YOUR HEALTH REPORT CARD</span>
+            <h2>One number that tells you where you stand.</h2>
+            <p>
+              Every test adds up to your Health Score out of 100, with a colour-coded breakdown and your Health Age. Re-test after 90 days and watch your score climb.
+            </p>
+          </div>
+
+          <div className="part">
+            <span className="k disp" style={{ background: 'var(--bg-tint)', color: 'var(--deep)', border: '1px solid rgba(153, 194, 41, 0.5)' }}>
+              A
+            </span>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
+              <b style={{ fontSize: '16px', color: 'var(--ink)' }}>Fitness Card · on the spot</b>
+              <span style={{ fontSize: '14px', lineHeight: 1.55, color: 'var(--muted)' }}>
+                Body scan, strength, stamina, posture, balance and vitals. Score out of 50, handed to you before you leave.
+              </span>
+            </div>
+          </div>
+
+          <div className="part">
+            <span className="k disp" style={{ background: 'var(--volt)', color: 'var(--ink)' }}>
+              B
+            </span>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
+              <b style={{ fontSize: '16px', color: 'var(--ink)' }}>Full Health Report · in 24–48 hours</b>
+              <span style={{ fontSize: '14px', lineHeight: 1.55, color: 'var(--muted)' }}>
+                Blood results added for your final Health Score out of 100, explained in a free counselling session.
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div className="breakdown-panel">
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <h3 style={{ margin: 0, fontSize: '20px', color: 'var(--ink)' }}>How your 100 points are built</h3>
+            <span className="mini-tag" style={{ background: '#FFFFFF' }}>
+              100 pts
+            </span>
+          </div>
+
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '15px' }}>
+            {SCORE_BREAKDOWN.map((item, idx) => {
+              const pct = Math.round((item.points / 35) * 100);
+              return (
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '7px' }} key={idx}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '14px' }}>
+                    <span style={{ fontWeight: 600, color: 'var(--text2)' }}>{item.name}</span>
+                    <b className="disp" style={{ fontSize: '14px', color: 'var(--deep)' }}>{item.points} pts</b>
+                  </div>
+                  <div className="bar-light">
+                    <i
+                      style={{
+                        width: visible ? `${pct}%` : '0%',
+                        transition: `width 0.85s cubic-bezier(0.22, 1, 0.36, 1) ${idx * 70}ms`
+                      }}
+                    />
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', paddingTop: '6px' }}>
+            <span className="legend-pill">
+              <i style={{ background: '#16A34A' }} />
+              Good
+            </span>
+            <span className="legend-pill">
+              <i style={{ background: '#D97706' }} />
+              Needs attention
+            </span>
+            <span className="legend-pill">
+              <i style={{ background: '#DC2626' }} />
+              Action needed
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
