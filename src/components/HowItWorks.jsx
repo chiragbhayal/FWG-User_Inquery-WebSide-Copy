@@ -5,13 +5,13 @@ import { useReveal } from '../hooks/useReveal';
 const STEPS = [
   {
     num: '01',
-    title: 'Fill the form at home',
-    desc: 'Share your basic details and health history online in about 3 minutes. It saves time at the centre.'
+    title: 'Choose a package or ask us',
+    desc: 'Compare packages online, or call our team for help choosing your health check.'
   },
   {
     num: '02',
     title: 'Pick your branch, day & slot',
-    desc: 'Choose a morning slot that suits you. You’ll get confirmation and preparation steps on WhatsApp.'
+    desc: 'Choose your Surat branch and morning slot, then pay to confirm. Get preparation steps on WhatsApp.'
   },
   {
     num: '03',

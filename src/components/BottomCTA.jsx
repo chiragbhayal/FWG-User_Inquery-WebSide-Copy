@@ -20,14 +20,14 @@ export default function BottomCTA() {
         >
           <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', maxWidth: '620px' }}>
             <h2 style={{ margin: 0, fontSize: 'clamp(28px, 3.8vw, 40px)', lineHeight: 1.08, fontWeight: 800, color: 'var(--ink)' }}>
-              Bahar se fit dikhna kaafi nahi. Check karo.
+              Book your blood test &amp; health check.
             </h2>
             <span style={{ fontSize: '16.5px', lineHeight: 1.6, color: 'var(--text2)', fontWeight: 600 }}>
-              Find out your Health Score this month. Packages start at ₹999.
+              Blood tests, body composition and fitness checks in one 45-minute visit. Packages start at ₹999.
             </span>
           </div>
           <a className="btn btn-dark btn-lg" href="#book">
-            Book my slot →
+            Enquire &amp; book →
           </a>
         </div>
       </div>

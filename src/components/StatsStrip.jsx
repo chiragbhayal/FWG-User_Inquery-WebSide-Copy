@@ -35,7 +35,7 @@ export default function StatsStrip() {
               </div>
               <div>
                 <span className="disp">45 min</span>
-                <small>from check-in to report</small>
+                <small>on-site health check</small>
               </div>
               <div>
                 <span className="disp">₹999+</span>
@@ -59,10 +59,10 @@ export default function StatsStrip() {
                   whiteSpace: 'nowrap'
                 }}
               >
-                Only <strong>50 appointment slots</strong> this month
+                Need help choosing a package?
               </span>
-              <a className="btn btn-dark" href="#book" style={{ minHeight: '42px', padding: '0 18px', fontSize: '14px' }}>
-                Reserve yours →
+              <a className="btn btn-dark" href="tel:+918866842520" style={{ minHeight: '42px', padding: '0 18px', fontSize: '14px' }}>
+                Speak to our team →
               </a>
             </div>
           </div>

@@ -556,7 +556,7 @@ header.top {
 
 /* Bento Stats Strip (Floating Rounded Bar) */
 .stats-bento-wrap {
-  padding-bottom: 36px;
+  padding-bottom: 16px;
 }
 
 .volt-band {
@@ -630,16 +630,16 @@ header.top {
 /* Alternating Warm-Light Sections */
 .sec-light {
   background: #FFFFFF;
-  padding-top: 72px;
-  padding-bottom: 72px;
+  padding-top: 32px;
+  padding-bottom: 24px;
 }
 
 .sec-soft {
   background: var(--bg-soft);
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
-  padding-top: 72px;
-  padding-bottom: 72px;
+  padding-top: 32px;
+  padding-bottom: 24px;
 }
 
 /* Filter pills for What's Included */
@@ -1553,8 +1553,8 @@ footer {
 
   .sec-light,
   .sec-soft {
-    padding-top: 56px;
-    padding-bottom: 56px;
+    padding-top: 24px;
+    padding-bottom: 20px;
   }
 }
 
@@ -2211,25 +2211,145 @@ footer {
   display: block;
 }
 
-.editorial-rows {
+.included-bento-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0 36px;
-  border-top: 1.5px solid var(--line);
-}
-
-.editorial-row {
-  display: flex;
   gap: 16px;
-  align-items: flex-start;
-  padding: 22px 10px;
-  border-bottom: 1px solid var(--line);
-  transition: background-color 0.18s ease, padding-left 0.18s ease;
 }
 
-.editorial-row:hover {
-  background: var(--bg);
-  padding-left: 16px;
+.included-bento-card {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr);
+  align-items: center;
+  gap: 18px;
+  padding: 18px 20px;
+  border: 1.5px solid var(--line);
+  border-radius: 22px;
+  background: #FFFFFF;
+  box-shadow: var(--shadow-sm);
+  scroll-margin-top: 110px;
+  transition:
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    box-shadow 0.22s ease;
+}
+
+.included-bento-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--volt);
+  background: #FAFDF3;
+  box-shadow: 0 18px 34px -20px rgba(78, 104, 10, 0.32), 0 0 0 1px rgba(153, 194, 41, 0.32);
+}
+
+.included-bento-media {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 88px;
+  height: 88px;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #F6FAEA 0%, #E7F2C8 100%);
+  border: 1px solid rgba(153, 194, 41, 0.36);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  overflow: hidden;
+  flex-shrink: 0;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.included-bento-card:hover .included-bento-media {
+  background: linear-gradient(145deg, #F2F7E2 0%, #DCEB9D 100%);
+  border-color: rgba(153, 194, 41, 0.65);
+}
+
+.included-bento-media img {
+  display: block;
+  width: 68px;
+  height: 68px;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 10px rgba(18, 28, 24, 0.12));
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.included-bento-card:hover .included-bento-media img {
+  transform: scale(1.07) translateY(-2px);
+}
+
+.included-bento-body {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.included-bento-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.included-bento-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--bg-tint);
+  border: 1px solid rgba(153, 194, 41, 0.42);
+  color: var(--deep);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+.included-bento-step {
+  margin-left: auto;
+  font-family: 'Sora', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  color: rgba(78, 104, 10, 0.52);
+  letter-spacing: 0.04em;
+}
+
+.included-bento-body h3 {
+  margin: 0;
+  font-size: 17.5px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.included-bento-body p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+@media (max-width: 780px) {
+  .included-bento-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .included-bento-card {
+    grid-template-columns: 74px minmax(0, 1fr);
+    gap: 14px;
+    padding: 14px 16px;
+    border-radius: 18px;
+  }
+
+  .included-bento-media {
+    width: 74px;
+    height: 74px;
+    border-radius: 14px;
+  }
+
+  .included-bento-media img {
+    width: 56px;
+    height: 56px;
+  }
 }
 
 /* Magazine Index Spread for WhoIsItFor (replaces 6-box grid) */
@@ -2374,7 +2494,6 @@ details.faq-hairline p {
   .video-layout,
   .magazine-feature,
   .branch-directory,
-  .editorial-rows,
   .index-spread {
     grid-template-columns: 1fr;
   }

@@ -9,7 +9,7 @@ import {
 import { getHealthScorePDFBlob, downloadHealthScorePDF } from '../utils/pdfGenerator';
 import SubmitNotice from './SubmitNotice';
 
-export default function BookingWizard() {
+export default function BookingWizard({ packagePeople, setPackagePeople }) {
   const daysList = React.useMemo(() => getDaysList(), []);
 
   const [step, setStep] = useState(1);
@@ -18,7 +18,6 @@ export default function BookingWizard() {
     phone: '',
     email: ''
   });
-  const [packagePeople, setPackagePeople] = useState(1);
   const [payment, setPayment] = useState(null);
 
   const [branch, setBranch] = useState('');
@@ -1186,11 +1185,12 @@ export default function BookingWizard() {
       <div className="book">
         <div className="book-side">
           <span className="eyebrow">
-            BOOK YOUR HEALTH SCORE CHECK
+            CONFIRM YOUR APPOINTMENT
           </span>
-          <h2 style={{ margin: 0, fontSize: '32px', lineHeight: 1.15, color: 'var(--ink)' }}>Reserve your 45-minute slot.</h2>
+          <h2 style={{ margin: 0, fontSize: '32px', lineHeight: 1.15, color: 'var(--ink)' }}>Book your blood test &amp; health check.</h2>
           <p style={{ margin: 0, fontSize: '15px', lineHeight: 1.6, color: 'var(--text2)' }}>
-            Takes less than a minute. Your details stay private and are only used for your health check.
+            Enter your details, choose a package and select your branch and time.
+            Pay to confirm your blood test and health check appointment.
           </p>
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', paddingTop: '6px' }}>

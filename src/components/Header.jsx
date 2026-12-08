@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
 
 const NAV_ITEMS = [
+  { href: '#packages', label: 'Packages' },
   { href: '#included', label: 'What’s included' },
   { href: '#how', label: 'How it works' },
-  { href: '#report', label: 'Report card' },
   { href: '#branches', label: 'Branches' },
   { href: '#faq', label: 'FAQ' }
 ];
@@ -61,7 +61,7 @@ export default function Header() {
             href="#book"
             style={{ minHeight: '42px', padding: '0 18px' }}
           >
-            Book slot
+            Book a check
           </a>
 
           <button

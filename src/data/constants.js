@@ -134,6 +134,10 @@ export const TARGET_AUDIENCE = [
 
 export const FAQS = [
   {
+    q: 'Can I enquire before booking a test?',
+    a: 'Yes. Call 88668 42520 or chat with our team on WhatsApp to ask about blood tests, packages and branch appointments. Payment is only required when you confirm an appointment.'
+  },
+  {
     q: 'How much does it cost?',
     a: 'Packages are ₹999 for 1 person, ₹1,499 for 2 people and ₹2,799 for 4 people. Payment is required to confirm the appointment.'
   },
