@@ -20,28 +20,15 @@ const STEPS = [
   }
 ];
 
-const VIDEO_CHAPTERS = [
-  { startSec: 0, stationRange: [0, 0] },
-  { startSec: 4.5, stationRange: [1, 2] },
-  { startSec: 9.5, stationRange: [3, 7] },
-  { startSec: 15.0, stationRange: [8, 8] }
-];
-
 export default function HowItWorks() {
   const [ref, visible] = useReveal();
   const videoRef = useRef(null);
-  const [playing, setPlaying] = useState(true);
-  const [currentTime, setCurrentTime] = useState(0);
+  const [playing, setPlaying] = useState(false);
 
-  const videoSrc = CONFIG.VIDEO_URL || '/videos/health-score-tour-9x16-v3.webm';
+  const videoSrc = CONFIG.VIDEO_URL || '/videos/motion-for-web.mp4';
   const isYoutube =
     Boolean(CONFIG.VIDEO_URL) &&
     (CONFIG.VIDEO_URL.includes('youtube.com') || CONFIG.VIDEO_URL.includes('youtu.be'));
-
-  const activeChapter = VIDEO_CHAPTERS.reduce(
-    (acc, chap) => (currentTime >= chap.startSec ? chap : acc),
-    VIDEO_CHAPTERS[0]
-  );
 
   const togglePlay = () => {
     const vid = videoRef.current;
@@ -104,7 +91,8 @@ export default function HowItWorks() {
                   <video
                     ref={videoRef}
                     src={videoSrc}
-                    poster="/images/station-reel.jpg"
+                    poster="/images/motion-for-web-poster.jpg"
+                    aria-label="Health Score 100 overview video"
                     autoPlay
                     muted
                     loop
@@ -112,7 +100,6 @@ export default function HowItWorks() {
                     preload="metadata"
                     onPlay={() => setPlaying(true)}
                     onPause={() => setPlaying(false)}
-                    onTimeUpdate={(e) => setCurrentTime(e.currentTarget.currentTime)}
                     onClick={togglePlay}
                     style={{
                       width: '100%',
@@ -150,20 +137,10 @@ export default function HowItWorks() {
 
             <div className="timeline-list">
               {STATIONS.map((st, index) => {
-                const isHighlighted =
-                  !isYoutube &&
-                  index >= activeChapter.stationRange[0] &&
-                  index <= activeChapter.stationRange[1];
-
                 return (
                   <div
                     className="timeline-row"
                     key={index}
-                    style={
-                      isHighlighted
-                        ? { background: 'var(--bg-tint)', paddingLeft: '10px', paddingRight: '10px' }
-                        : undefined
-                    }
                   >
                     <span className="timeline-time">{st.time}</span>
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>

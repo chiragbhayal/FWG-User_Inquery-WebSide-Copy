@@ -5,8 +5,6 @@ import HealthPackages from './components/HealthPackages';
 import StatsStrip from './components/StatsStrip';
 import WhatsIncluded from './components/WhatsIncluded';
 import HowItWorks from './components/HowItWorks';
-import ReportCardBreakdown from './components/ReportCardBreakdown';
-import WhoIsItFor from './components/WhoIsItFor';
 import BookingWizard from './components/BookingWizard';
 import Branches from './components/Branches';
 import FAQ from './components/FAQ';
@@ -35,8 +33,6 @@ export default function App() {
         <StatsStrip />
         <WhatsIncluded />
         <HowItWorks />
-        <ReportCardBreakdown />
-        <WhoIsItFor />
         <BookingWizard
           key={bookingRequestKey}
           packagePeople={packagePeople}

@@ -1,13 +1,10 @@
 import React, { useState } from 'react';
-import { BRANCHES, HEAD_OFFICE, getGoogleMapsUrl } from '../data/constants';
+import { BRANCHES, getGoogleMapsUrl } from '../data/constants';
 import { useReveal } from '../hooks/useReveal';
 
 export default function Branches() {
   const [ref, visible] = useReveal();
-  const allLocations = [
-    ...BRANCHES.map((b) => ({ ...b, tag: 'BRANCH', isHeadOffice: false })),
-    { ...HEAD_OFFICE, tag: 'HEAD OFFICE', key: 'HeadOffice', isHeadOffice: true }
-  ];
+  const allLocations = BRANCHES.map((b) => ({ ...b, tag: 'BRANCH' }));
   const [selectedKey, setSelectedKey] = useState(allLocations[0].key);
   const activeLoc = allLocations.find((l) => l.key === selectedKey) || allLocations[0];
 
@@ -40,7 +37,7 @@ export default function Branches() {
                 onClick={() => setSelectedKey(loc.key)}
               >
                 <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                  <div className={loc.isHeadOffice ? 'ico ico-volt' : 'ico'} style={{ width: '40px', height: '40px', borderRadius: '11px' }}>
+                  <div className="ico" style={{ width: '40px', height: '40px', borderRadius: '11px' }}>
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                       <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z" />
                       <circle cx="12" cy="10" r="3" />
