@@ -5,7 +5,7 @@ import { createPaymentReceiptPDF } from './paymentReceipt.js';
 for (const [people, amount, label] of [[1, 999, 'Single'], [2, 1499, 'Couple'], [4, 2799, 'Family']]) {
   test(`${label} receipt contains the payment and every participant`, () => {
     const data = {
-      bookingId: 'HS-EXAMPLE', name: 'Other Contact', phone: '9876543210', email: 'other@example.com',
+      bookingId: 'FG-HFC0001', name: 'Other Contact', phone: '9876543210', email: 'other@example.com',
       packageLabel: label, packagePeople: people, packageAmount: amount,
       branch: 'Adajan Branch', branchAddress: '228, Time Square, Surat', dateLabel: '13 Dec 2026', slot: '6:30 AM - 7:30 AM',
       payment: { razorpay_payment_id: 'pay_example', razorpay_order_id: 'order_example', amount, paidAt: '2026-12-08T08:00:00Z' },
@@ -14,6 +14,7 @@ for (const [people, amount, label] of [[1, 999, 'Single'], [2, 1499, 'Couple'], 
     const doc = createPaymentReceiptPDF(data);
     const pdf = doc.output();
     assert.match(pdf, /RECEIPT/);
+    assert.match(pdf, /Receipt No.: FG-HFC0001/);
     assert.match(pdf, /Bill To/);
     assert.match(pdf, /Payment History/);
     assert.match(pdf, /Due Amount/);

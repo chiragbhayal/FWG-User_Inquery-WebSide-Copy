@@ -1,4 +1,5 @@
 import React from 'react';
+import HealthCheckIcon from './HealthCheckIcon';
 import { useReveal } from '../hooks/useReveal';
 
 const BLOOD_MARKERS = ['Sugar', 'HbA1c', 'Cholesterol', 'Liver', 'Kidney', 'Thyroid', 'Vitamin D', 'B12'];
@@ -10,7 +11,6 @@ const CHECK_ITEMS = [
     title: 'Blood test',
     badge: '35 pts',
     desc: 'Sugar, HbA1c, cholesterol, liver, kidney, thyroid, Vitamin D, B12 and more, by a certified partner lab.',
-    icon: '/images/services/blood.webp'
   },
   {
     id: 'body',
@@ -18,7 +18,6 @@ const CHECK_ITEMS = [
     title: 'Body composition scan',
     badge: '15 pts',
     desc: 'Body fat %, muscle mass, visceral fat, body water and metabolic rate (BMR).',
-    icon: '/images/services/body.webp'
   },
   {
     id: 'vitals',
@@ -26,7 +25,6 @@ const CHECK_ITEMS = [
     title: 'Vitals',
     badge: '10 pts',
     desc: 'Blood pressure, resting heart rate and blood oxygen (SpO2).',
-    icon: '/images/services/vitals.webp'
   },
   {
     id: 'strength',
@@ -34,7 +32,6 @@ const CHECK_ITEMS = [
     title: 'Strength test',
     badge: '10 pts',
     desc: 'Grip strength, push-ups, plank and leg strength, matched to your age.',
-    icon: '/images/services/strength.webp'
   },
   {
     id: 'stamina',
@@ -42,7 +39,6 @@ const CHECK_ITEMS = [
     title: 'Stamina & VO2 max',
     badge: '10 pts',
     desc: 'Step test with heart-rate recovery to estimate your cardio fitness.',
-    icon: '/images/services/stamina.webp'
   },
   {
     id: 'posture',
@@ -50,14 +46,12 @@ const CHECK_ITEMS = [
     title: 'Posture & mobility',
     badge: '10 pts',
     desc: 'Posture analysis, flexibility and joint mobility to spot pain risks early.',
-    icon: '/images/services/posture.webp'
   },
   {
     id: 'balance',
     step: '07',
     title: 'Balance & lungs',
     desc: 'Single-leg balance and peak-flow lung capacity test.',
-    icon: '/images/services/balance.webp'
   },
   {
     id: 'counselling',
@@ -65,7 +59,6 @@ const CHECK_ITEMS = [
     title: 'Expert counselling',
     badge: 'Included free',
     desc: 'A one-to-one session to explain your report, plus 3 action steps you can start the same day.',
-    icon: '/images/services/counselling.webp'
   }
 ];
 
@@ -89,11 +82,17 @@ export default function WhatsIncluded() {
 
         {/* Magazine Editorial Feature Banner */}
         <div className="magazine-feature">
-          <img
-            src="/images/health-consultation.png"
-            alt="Indian health specialist reviewing digital biomarker charts on a tablet with a client in a bright clinic"
-            className="magazine-feature-img"
-          />
+          <div className="magazine-feature-media">
+            <img
+              src="/images/expert-consultation.png"
+              alt="Health expert reviewing a client's health report during a one-to-one consultation"
+              className="magazine-feature-img magazine-consultation-img"
+              width="1670"
+              height="942"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
           <div style={{ padding: '28px 30px', display: 'flex', flexDirection: 'column', gap: '16px' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
               <span className="eyebrow">Lab + 1-on-1 Review</span>
@@ -120,19 +119,12 @@ export default function WhatsIncluded() {
           </div>
         </div>
 
-        {/* 3D Bento Health Check Cards Grid */}
+        {/* Health check details */}
         <div className="included-bento-grid">
           {CHECK_ITEMS.map((item) => (
             <article className="included-bento-card health-check-detail" id={`check-${item.id}`} key={item.id}>
               <div className="included-bento-media" aria-hidden="true">
-                <img
-                  src={item.icon}
-                  alt=""
-                  width="68"
-                  height="68"
-                  loading="lazy"
-                  decoding="async"
-                />
+                <HealthCheckIcon type={item.id} />
               </div>
 
               <div className="included-bento-body">

@@ -14,10 +14,12 @@ import BottomCTA from './components/BottomCTA';
 import Footer from './components/Footer';
 import CookieConsent from './components/CookieConsent';
 import WhatsAppFloat from './components/WhatsAppFloat';
+import { createParticipantDrafts } from './utils/bookingParticipants';
 
 export default function App() {
   const [packagePeople, setPackagePeople] = useState(1);
   const [bookingRequestKey, setBookingRequestKey] = useState(0);
+  const [participantDrafts, setParticipantDrafts] = useState(createParticipantDrafts);
 
   function selectPackage(people) {
     setPackagePeople(people);
@@ -35,7 +37,13 @@ export default function App() {
         <HowItWorks />
         <ReportCardBreakdown />
         <WhoIsItFor />
-        <BookingWizard key={bookingRequestKey} packagePeople={packagePeople} setPackagePeople={setPackagePeople} />
+        <BookingWizard
+          key={bookingRequestKey}
+          packagePeople={packagePeople}
+          setPackagePeople={setPackagePeople}
+          participantDrafts={participantDrafts}
+          setParticipantDrafts={setParticipantDrafts}
+        />
         <Branches />
         <FAQ />
         <BottomCTA />

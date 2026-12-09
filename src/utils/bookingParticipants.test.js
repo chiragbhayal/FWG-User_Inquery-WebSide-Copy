@@ -61,8 +61,10 @@ test('individual contact details are validated and normalized for each person', 
 });
 
 test('a package can only select slots with enough places for the entire group', () => {
-  assert.equal(hasPackageCapacity(4, 5, 1), true);
-  assert.equal(hasPackageCapacity(4, 5, 2), false);
-  assert.equal(hasPackageCapacity(2, 5, 4), false);
-  assert.equal(hasPackageCapacity(1, 5, 4), true);
+  assert.equal(hasPackageCapacity(9, 10, 1), true);
+  assert.equal(hasPackageCapacity(9, 10, 2), false);
+  assert.equal(hasPackageCapacity(7, 10, 4), false);
+  assert.equal(hasPackageCapacity(6, 10, 4), true);
+  assert.equal(hasPackageCapacity(8, 10, 2), true);
+  assert.equal(hasPackageCapacity(10, 10, 1), false);
 });

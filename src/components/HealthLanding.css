@@ -189,6 +189,8 @@
 }
 
 .health-package-card {
+  color: var(--ink);
+  text-decoration: none;
   position: relative;
   display: flex;
   flex-direction: column;
@@ -255,6 +257,7 @@
 }
 
 .health-package-price strong {
+  color: var(--ink);
   font: 800 38px 'Sora', sans-serif;
   letter-spacing: -0.04em;
 }

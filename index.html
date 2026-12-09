@@ -16,8 +16,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Sora:wght@400;500;600;700;800&display=swap" />
 
-    <!-- Meta Pixel Code -->
+    <!-- Meta Pixel: production only; optional tracking must not affect checkout. -->
     <script>
+      if ('%MODE%' === 'production') {
       !function(f,b,e,v,n,t,s)
       {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
       n.callMethod.apply(n,arguments):n.queue.push(arguments)};
@@ -28,6 +29,7 @@
       'https://connect.facebook.net/en_US/fbevents.js');
       fbq('init', '3754610041381874');
       fbq('track', 'PageView');
+      }
     </script>
     <!-- End Meta Pixel Code -->
 

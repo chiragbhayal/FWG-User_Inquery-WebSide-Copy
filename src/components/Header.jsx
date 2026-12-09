@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 
 const NAV_ITEMS = [
   { href: '#packages', label: 'Packages' },
@@ -10,19 +10,44 @@ const NAV_ITEMS = [
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const headerRef = useRef(null);
+  const menuButtonRef = useRef(null);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const closeOutside = (event) => {
+      if (!headerRef.current?.contains(event.target)) setMenuOpen(false);
+    };
+    const closeOnEscape = (event) => {
+      if (event.key === 'Escape') {
+        setMenuOpen(false);
+        menuButtonRef.current?.focus();
+      }
+    };
+    const desktop = window.matchMedia('(min-width: 1061px)');
+    const closeOnDesktop = () => { if (desktop.matches) setMenuOpen(false); };
+    document.addEventListener('pointerdown', closeOutside);
+    document.addEventListener('keydown', closeOnEscape);
+    desktop.addEventListener('change', closeOnDesktop);
+    return () => {
+      document.removeEventListener('pointerdown', closeOutside);
+      document.removeEventListener('keydown', closeOnEscape);
+      desktop.removeEventListener('change', closeOnDesktop);
+    };
+  }, [menuOpen]);
 
   return (
-    <header className="top">
+    <header ref={headerRef} className="top">
       <div className="wrap nav">
         <a
           href="#top"
+          className="nav-brand"
           aria-label="Fitness with Gomzi home"
-          style={{ display: 'flex', alignItems: 'center', textDecoration: 'none' }}
+          onClick={() => setMenuOpen(false)}
         >
           <img
             src="/logo.png"
             alt="Gomzi – Rapid Fitness Transformer"
-            style={{ height: '44px', width: 'auto', display: 'block', objectFit: 'contain' }}
           />
         </a>
 
@@ -57,9 +82,9 @@ export default function Header() {
           </a>
 
           <a
-            className="btn btn-primary"
+            className="btn btn-primary nav-book-btn"
             href="#book"
-            style={{ minHeight: '42px', padding: '0 18px' }}
+            onClick={() => setMenuOpen(false)}
           >
             Book a check
           </a>
@@ -67,8 +92,10 @@ export default function Header() {
           <button
             type="button"
             className="nav-menu-btn"
+            ref={menuButtonRef}
             aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={menuOpen}
+            aria-controls="mobile-navigation"
             onClick={() => setMenuOpen((prev) => !prev)}
           >
             <svg
@@ -99,14 +126,25 @@ export default function Header() {
         </div>
       </div>
 
-      <nav className={`mobile-drawer${menuOpen ? ' is-open' : ''}`} aria-label="Mobile">
-        {NAV_ITEMS.map((item) => (
-          <a key={item.href} href={item.href} onClick={() => setMenuOpen(false)}>
-            {item.label}
-          </a>
-        ))}
-        <a href="tel:+918866842520" onClick={() => setMenuOpen(false)} style={{ color: 'var(--deep)' }}>
-          Call +91 88668 42520
+      <nav id="mobile-navigation" className={`mobile-drawer${menuOpen ? ' is-open' : ''}`} aria-label="Mobile" hidden={!menuOpen}>
+        <div className="mobile-drawer-heading">
+          <span>Explore</span>
+          <span className="mobile-drawer-badge">Health Score 100</span>
+        </div>
+        <div className="mobile-nav-items">
+          {NAV_ITEMS.map((item) => (
+            <a key={item.href} href={item.href} onClick={() => setMenuOpen(false)}>
+              <span>{item.label}</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg>
+            </a>
+          ))}
+        </div>
+        <a className="mobile-nav-call" href="tel:+918866842520" onClick={() => setMenuOpen(false)}>
+          <span className="mobile-nav-call-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z" /></svg>
+          </span>
+          <span className="mobile-nav-call-copy"><span>Need help booking?</span><strong>+91 88668 42520</strong></span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" /></svg>
         </a>
       </nav>
     </header>

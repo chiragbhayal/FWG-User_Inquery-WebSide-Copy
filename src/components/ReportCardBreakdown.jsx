@@ -26,29 +26,21 @@ export default function ReportCardBreakdown() {
             </p>
           </div>
 
-          <div className="part">
-            <span className="k disp" style={{ background: 'var(--bg-tint)', color: 'var(--deep)', border: '1px solid rgba(153, 194, 41, 0.5)' }}>
-              A
-            </span>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
-              <b style={{ fontSize: '16px', color: 'var(--ink)' }}>Fitness Card · on the spot</b>
-              <span style={{ fontSize: '14px', lineHeight: 1.55, color: 'var(--muted)' }}>
-                Body scan, strength, stamina, posture, balance and vitals. Score out of 50, handed to you before you leave.
-              </span>
-            </div>
-          </div>
+          <article className="report-delivery-stage">
+            <span className="report-delivery-time">During your visit</span>
+            <h3>Your Fitness Card</h3>
+            <p>
+              Body scan, strength, stamina, posture, balance and vitals. Get your fitness score out of 50 before you leave.
+            </p>
+          </article>
 
-          <div className="part">
-            <span className="k disp" style={{ background: 'var(--volt)', color: 'var(--ink)' }}>
-              B
-            </span>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
-              <b style={{ fontSize: '16px', color: 'var(--ink)' }}>Full Health Report · in 24–48 hours</b>
-              <span style={{ fontSize: '14px', lineHeight: 1.55, color: 'var(--muted)' }}>
-                Blood results added for your final Health Score out of 100, explained in a free counselling session.
-              </span>
-            </div>
-          </div>
+          <article className="report-delivery-stage">
+            <span className="report-delivery-time">Within 24–48 hours</span>
+            <h3>Your Full Health Report</h3>
+            <p>
+              Your blood-test results are added for your final Health Score out of 100, explained in a free counselling session.
+            </p>
+          </article>
         </div>
 
         <div className="breakdown-panel">

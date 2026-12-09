@@ -34,3 +34,21 @@ export default function BookingParticipants({ participants, onChange, disabled =
     </div>
   );
 }
+
+export function BookingParticipantSummary({ participants }) {
+  return (
+    <section className="booking-confirmed-people" aria-label="People included in your booking">
+      <h3>People included ({participants.length})</h3>
+      <div className="booking-confirmed-people-grid">
+        {participants.map((participant) => (
+          <div className="booking-confirmed-person" key={participant.person}>
+            <span>Person {participant.person}{participant.person === 1 ? ' · Main contact' : ''}</span>
+            <b>{participant.name}</b>
+            <span>{participant.phone}</span>
+            <span>{participant.email}</span>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}

@@ -12,10 +12,10 @@ export default function HeroHealthPreview() {
     <figure className="hero-visual health-hero-preview">
       <div className="hero-photo-frame health-preview-photo">
         <img
-          src="/images/hero-fitness-blood-check.webp"
-          alt="Blood sample collection with illustrated blood health and fitness test panels and a fitness blood package checklist"
-          width="1532"
-          height="1027"
+          src="/images/hero-blood-collection.png"
+          alt="Health professional wearing gloves collecting a blood sample from a client's arm"
+          width="1670"
+          height="942"
           fetchPriority="high"
         />
       </div>
