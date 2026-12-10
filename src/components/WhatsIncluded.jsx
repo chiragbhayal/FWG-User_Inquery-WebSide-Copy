@@ -84,11 +84,11 @@ export default function WhatsIncluded() {
         <div className="magazine-feature">
           <div className="magazine-feature-media">
             <img
-              src="/images/expert-consultation.png"
-              alt="Health expert reviewing a client's health report during a one-to-one consultation"
+              src="/images/doctor-consultation.png"
+              alt="Doctor in a white coat reviewing a client's health report during a one-to-one consultation"
               className="magazine-feature-img magazine-consultation-img"
               width="1670"
-              height="942"
+              height="941"
               loading="lazy"
               decoding="async"
             />

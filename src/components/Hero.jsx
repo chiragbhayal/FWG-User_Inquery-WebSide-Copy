@@ -13,7 +13,7 @@ export default function Hero() {
       <section id="top" className="wrap hero health-landing-hero">
         <div className="health-hero-copy">
           <span className="badge-live"><i />Gomzi · Blood Test &amp; Health Check</span>
-          <h1>Full Body <span>Health &amp; Fitness Checkup</span></h1>
+          <h1>One Checkup. <span>A Clearer Picture of Your Health.</span></h1>
           <p className="health-hero-intro">Blood tests, body composition and fitness checks in one 45-minute branch visit. Understand your health with a personal report and expert guidance.</p>
           <div className="health-hero-price">
             <div><small>Starting from</small><strong>₹{startingPrice.toLocaleString('en-IN')}</strong></div>
