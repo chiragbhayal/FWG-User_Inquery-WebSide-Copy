@@ -29,9 +29,9 @@ export default function App() {
       <Header />
       <main id="content">
         <Hero />
-        <HealthPackages onSelect={selectPackage} />
-        <StatsStrip />
         <WhatsIncluded />
+        <StatsStrip />
+        <HealthPackages onSelect={selectPackage} />
         <HowItWorks />
         <BookingWizard
           key={bookingRequestKey}

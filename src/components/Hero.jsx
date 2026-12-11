@@ -11,10 +11,13 @@ export default function Hero() {
   return (
     <div className="hero-stage">
       <section id="top" className="wrap hero health-landing-hero">
-        <div className="health-hero-copy">
+        <div className="health-hero-copy health-hero-heading">
           <span className="badge-live"><i />Gomzi · Blood Test &amp; Health Check</span>
           <h1>One Checkup. <span>A Clearer Picture of Your Health.</span></h1>
           <p className="health-hero-intro">Blood tests, body composition and fitness checks in one 45-minute branch visit. Understand your health with a personal report and expert guidance.</p>
+        </div>
+        <HeroHealthPreview />
+        <div className="health-hero-copy health-hero-details">
           <div className="health-hero-price">
             <div><small>Starting from</small><strong>₹{startingPrice.toLocaleString('en-IN')}</strong></div>
             <span>For 1 person<br />Couple &amp; family options available</span>
@@ -34,7 +37,6 @@ export default function Hero() {
           </div>
           <p className="health-hero-location"><span aria-hidden="true">⌖</span> Adajan · Katargam · Vesu, Surat</p>
         </div>
-        <HeroHealthPreview />
       </section>
     </div>
   );

@@ -130,6 +130,87 @@ export function createPaymentReceiptPDF(data = {}) {
   doc.text('Thank you for your payment.', 13, y + 10);
   doc.text('Keep this receipt for your records.', 13, y + 16);
 
+  // Page 2: Receipt Terms & Conditions (Fitness With Gomzi Gym Rules & Regulation)
+  doc.addPage();
+  font(14, true);
+  doc.text('Fitness With Gomzi Gym Rules & Regulation', 105, 18, { align: 'center' });
+  box(left, 24, width, 9, green);
+  font(11, true);
+  doc.text('Terms and Condition :-', left + 2.5, 30);
+
+  const termsTop = 33;
+  let ty = termsTop + 6;
+  font(8, false);
+  const introLines = doc.splitTextToSize(
+    'Welcome to Fitness With Gomzi Gym! To ensure a safe, clean, and enjoyable environment for all members, please review and abide by the following rules and regulations:',
+    width - 6
+  );
+  doc.text(introLines, left + 3, ty, { lineHeightFactor: 1.35 });
+  ty += introLines.length * 3.9 + 2.5;
+
+  const termsSections = [
+    ['1. Membership:', [
+      '* All members must have a valid membership to access the gym facilities.',
+      '* Memberships are non-transferable and non-refundable.',
+      '* Members must check in at the front desk upon arrival using their membership card or app.',
+    ]],
+    ['2. General Behavior:', [
+      '* Respect fellow gym members and staff. Harassment, intimidation, or disrespectful behavior will not be tolerated.',
+      '* Keep the gym clean. Wipe down equipment after use with the provided disinfectant wipes.',
+      '* Return all equipment, weights, and accessories to their designated places after use.',
+    ]],
+    ['3. Dress Code:', [
+      '* Appropriate athletic attire, including shirts and athletic shoes, must be worn at all times.',
+      '* No sandals, open-toed shoes, or jeans are permitted in the workout areas.',
+    ]],
+    ['4. Safety:', [
+      '* Warm up before using heavy weights and use a spotter when necessary.',
+      '* Do not drop weights or misuse equipment.',
+      '* In case of injury or emergency, notify gym staff immediately.',
+    ]],
+    ['5. Personal Belongings:', [
+      '* Use lockers for storing personal belongings. The gym is not responsible for lost or stolen items.',
+      '* Locks left on lockers overnight may be removed by management.',
+    ]],
+    ['6. Facility Usage:', [
+      '* Limit cardio equipment use to 30 minutes during peak hours.',
+      '* Do not monopolize equipment. Allow other members to work in between sets.',
+      '* Use of the sauna, steam room, or pool is subject to specific area guidelines.',
+    ]],
+    ['7. Age Restrictions:', [
+      '* Members under the age of 16 must be accompanied by a parent or guardian.',
+      '* Children under 12 are not permitted in workout areas.',
+    ]],
+    ['8. Cancellation and Suspension:', [
+      '* Failure to comply with gym rules may result in the suspension or termination of membership.',
+      '* Membership cancellations require a 30-day written notice.',
+    ]],
+    ['9. Changes to Rules:', [
+      '* Management reserves the right to update or modify these rules at any time. Changes will be posted in the facility.',
+    ]],
+  ];
+
+  termsSections.forEach(([heading, items]) => {
+    font(8.5, true);
+    doc.text(heading, left + 3, ty);
+    ty += 4.4;
+    font(7.8, false);
+    items.forEach((line) => {
+      const wrapped = doc.splitTextToSize(line, width - 8);
+      doc.text(wrapped, left + 3, ty, { lineHeightFactor: 1.3 });
+      ty += wrapped.length * 3.7 + 0.6;
+    });
+    ty += 1.6;
+  });
+
+  ty += 1.5;
+  font(8, false);
+  doc.text('Thank you for helping us maintain a safe and motivating environment. Enjoy your workout!', left + 3, ty);
+  ty += 5.5;
+  font(8.5, true);
+  doc.text('Fitness With Gomzi Gym Management', left + 3, ty);
+  box(left, termsTop, width, ty + 5 - termsTop);
+
   for (let page = 1; page <= doc.getNumberOfPages(); page += 1) {
     doc.setPage(page);
     font(7, false, [100, 110, 125]);

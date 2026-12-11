@@ -1,8 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 
 const NAV_ITEMS = [
-  { href: '#packages', label: 'Packages' },
   { href: '#included', label: 'What’s included' },
+  { href: '#packages', label: 'Packages' },
   { href: '#how', label: 'How it works' },
   { href: '#branches', label: 'Branches' },
   { href: '#faq', label: 'FAQ' }

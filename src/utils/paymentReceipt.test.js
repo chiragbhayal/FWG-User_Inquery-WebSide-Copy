@@ -22,7 +22,10 @@ for (const [people, amount, label] of [[1, 999, 'Single'], [2, 1499, 'Couple'], 
     assert.match(pdf, /pay_example/);
     assert.match(pdf, new RegExp(`${label} Health Check`));
     for (const person of data.participants) assert.ok(pdf.includes(person.name));
-    assert.equal(doc.getNumberOfPages(), 1);
+    assert.equal(doc.getNumberOfPages(), 2);
+    assert.match(pdf, /Fitness With Gomzi Gym Rules & Regulation/);
+    assert.match(pdf, /Terms and Condition :-/);
+    assert.match(pdf, /Fitness With Gomzi Gym Management/);
     assert.doesNotMatch(pdf, /Clinical Diagnostic Intake|Report Slip/);
   });
 }
