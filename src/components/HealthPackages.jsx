@@ -15,13 +15,13 @@ export default function HealthPackages({ onSelect }) {
           <p>Choose how many people you’re booking for. Every package includes blood tests and our on-site health checks.</p>
         </div>
         <div className="health-package-grid">
-          {HEALTH_SCORE_PACKAGES.map((item) => {
+          {HEALTH_SCORE_PACKAGES.map((item, idx) => {
             const savings = singlePrice * item.people - item.amount;
             return (
               <a className={`health-package-card${item.popular ? ' is-popular' : ''}`} key={item.people} href="#book" onClick={() => onSelect(item.people)} aria-label={`Select ${item.label} Health Check for ${item.people} ${item.people === 1 ? 'person' : 'people'}`}>
                 {item.popular && <span className="health-package-popular">MOST POPULAR</span>}
                 <div className="health-package-top">
-                  <span className="health-package-people" aria-hidden="true">{String(item.people).padStart(2, '0')}</span>
+                  <span className="health-package-people" aria-hidden="true">{String(idx + 1).padStart(2, '0')}</span>
                   <div><h3>{item.label} Health Check</h3><p>For {item.people} {item.people === 1 ? 'person' : 'people'}</p></div>
                 </div>
                 <div className="health-package-price"><strong>₹{item.amount.toLocaleString('en-IN')}</strong><span>total package price</span></div>

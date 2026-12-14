@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { CONFIG, STATIONS } from '../data/constants';
 import { useReveal } from '../hooks/useReveal';
 
@@ -24,8 +24,22 @@ export default function HowItWorks() {
   const [ref, visible] = useReveal();
   const videoRef = useRef(null);
   const [playing, setPlaying] = useState(false);
+  const [isMobile, setIsMobile] = useState(() =>
+    typeof window !== 'undefined' && typeof window.matchMedia === 'function'
+      ? window.matchMedia('(max-width: 767px)').matches
+      : false
+  );
 
-  const videoSrc = CONFIG.VIDEO_URL || '/videos/motion-for-web.mp4';
+  useEffect(() => {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return undefined;
+    const mq = window.matchMedia('(max-width: 767px)');
+    const update = () => setIsMobile(mq.matches);
+    update();
+    mq.addEventListener('change', update);
+    return () => mq.removeEventListener('change', update);
+  }, []);
+
+  const videoSrc = CONFIG.VIDEO_URL || '/videos/motion-for-web-small.mp4';
   const isYoutube =
     Boolean(CONFIG.VIDEO_URL) &&
     (CONFIG.VIDEO_URL.includes('youtube.com') || CONFIG.VIDEO_URL.includes('youtu.be'));
@@ -78,7 +92,17 @@ export default function HowItWorks() {
         <div className="video-layout">
           <div className="video-player-card">
             <div className="video-stage">
-              {isYoutube ? (
+              {isMobile && !isYoutube ? (
+                <img
+                  src="/images/motion-for-web-poster.jpg"
+                  alt="45-minute Health Score 100 walkthrough preview"
+                  width="720"
+                  height="1280"
+                  loading="lazy"
+                  decoding="async"
+                  style={{ width: '100%', height: '100%', display: 'block', objectFit: 'cover' }}
+                />
+              ) : isYoutube ? (
                 <iframe
                   src={videoSrc}
                   title="45-Minute Health Score Walkthrough"

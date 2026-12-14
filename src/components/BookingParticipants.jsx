@@ -1,7 +1,7 @@
 import React from 'react';
 import './BookingParticipants.css';
 
-export default function BookingParticipants({ participants, onChange, disabled = false }) {
+export default function BookingParticipants({ participants, onChange, disabled = false, fieldErrors = [] }) {
   const primary = participants[0];
   return (
     <div className="booking-people" aria-label={`Details for ${participants.length} ${participants.length === 1 ? 'person' : 'people'}`}>
@@ -9,6 +9,7 @@ export default function BookingParticipants({ participants, onChange, disabled =
         const shared = index > 0 && participant.usePrimaryContact;
         const contact = shared ? primary : participant;
         const id = `booking-person-${index + 1}`;
+        const err = fieldErrors[index] || {};
         return (
           <fieldset className="booking-person" key={index} disabled={disabled}>
             <legend>Person {index + 1}{index === 0 && <span>Main contact</span>}</legend>
@@ -19,13 +20,50 @@ export default function BookingParticipants({ participants, onChange, disabled =
             )}
             <div className="fgrid">
               <label className="field" htmlFor={`${id}-name`}>Full name *
-                <input id={`${id}-name`} type="text" autoComplete={`section-person-${index + 1} name`} required minLength={2} maxLength={100} placeholder={`Person ${index + 1}’s full name`} value={participant.name} onChange={(event) => onChange(index, 'name', event.target.value)} />
+                <input
+                  id={`${id}-name`}
+                  type="text"
+                  autoComplete={`section-person-${index + 1} name`}
+                  required
+                  minLength={2}
+                  maxLength={100}
+                  aria-invalid={Boolean(err.name) || undefined}
+                  placeholder={`Person ${index + 1}’s full name`}
+                  value={participant.name}
+                  onChange={(event) => onChange(index, 'name', event.target.value)}
+                />
+                {err.name && <span className="field-error-msg">{err.name}</span>}
               </label>
               <label className="field" htmlFor={`${id}-phone`}>Mobile number *
-                <input id={`${id}-phone`} type="tel" inputMode="numeric" maxLength={10} autoComplete={`section-person-${index + 1} tel-national`} required={!shared} placeholder="10-digit mobile number" value={contact.phone} disabled={shared} onChange={(event) => onChange(index, 'phone', event.target.value)} />
+                <input
+                  id={`${id}-phone`}
+                  type="tel"
+                  inputMode="numeric"
+                  maxLength={10}
+                  autoComplete={`section-person-${index + 1} tel-national`}
+                  required={!shared}
+                  aria-invalid={Boolean(err.phone) || undefined}
+                  placeholder="10-digit mobile number"
+                  value={contact.phone}
+                  disabled={shared}
+                  onChange={(event) => onChange(index, 'phone', event.target.value)}
+                />
+                {err.phone && <span className="field-error-msg">{err.phone}</span>}
               </label>
               <label className="field" htmlFor={`${id}-email`}>Email *
-                <input id={`${id}-email`} type="email" autoComplete={`section-person-${index + 1} email`} required={!shared} maxLength={254} placeholder="you@example.com" value={contact.email} disabled={shared} onChange={(event) => onChange(index, 'email', event.target.value)} />
+                <input
+                  id={`${id}-email`}
+                  type="email"
+                  autoComplete={`section-person-${index + 1} email`}
+                  required={!shared}
+                  maxLength={254}
+                  aria-invalid={Boolean(err.email) || undefined}
+                  placeholder="you@example.com"
+                  value={contact.email}
+                  disabled={shared}
+                  onChange={(event) => onChange(index, 'email', event.target.value)}
+                />
+                {err.email && <span className="field-error-msg">{err.email}</span>}
               </label>
             </div>
           </fieldset>

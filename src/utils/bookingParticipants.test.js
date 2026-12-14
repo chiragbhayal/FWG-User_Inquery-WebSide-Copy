@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { createParticipantDrafts, getBookingParticipants, validateBookingParticipants, formatParticipantSummary, hasPackageCapacity } from './bookingParticipants.js';
+import { createParticipantDrafts, getBookingParticipants, getParticipantFieldErrors, validateBookingParticipants, formatParticipantSummary, hasPackageCapacity } from './bookingParticipants.js';
 
 function filledDrafts() {
   return createParticipantDrafts().map((person, index) => ({ ...person, name: `Person Example ${index + 1}`, phone: `987654321${index}`, email: `person${index + 1}@example.com` }));
@@ -67,4 +67,15 @@ test('a package can only select slots with enough places for the entire group', 
   assert.equal(hasPackageCapacity(6, 10, 4), true);
   assert.equal(hasPackageCapacity(8, 10, 2), true);
   assert.equal(hasPackageCapacity(10, 10, 1), false);
+});
+
+test('getParticipantFieldErrors flags all empty or invalid fields across every participant at once', () => {
+  const drafts = createParticipantDrafts();
+  drafts[0] = { name: '', phone: '123', email: 'bad', usePrimaryContact: false };
+  drafts[1] = { name: 'A', phone: '', email: 'ok@example.com', usePrimaryContact: false };
+  const errors = getParticipantFieldErrors(drafts, 2);
+  assert.equal(errors.length, 2);
+  assert.ok(errors[0].name && errors[0].phone && errors[0].email);
+  assert.ok(errors[1].name && errors[1].phone);
+  assert.equal(errors[1].email, '');
 });

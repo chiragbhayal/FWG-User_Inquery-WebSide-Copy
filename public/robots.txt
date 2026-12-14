@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://fwguserinquerywebside.vercel.app/sitemap.xml

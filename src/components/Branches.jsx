@@ -2,10 +2,12 @@ import React, { useState } from 'react';
 import { BRANCHES, getGoogleMapsUrl } from '../data/constants';
 import { useReveal } from '../hooks/useReveal';
 
-export default function Branches() {
+export default function Branches({ selectedKey: controlledKey, onSelectKey }) {
   const [ref, visible] = useReveal();
   const allLocations = BRANCHES.map((b) => ({ ...b, tag: 'BRANCH' }));
-  const [selectedKey, setSelectedKey] = useState(allLocations[0].key);
+  const [internalKey, setInternalKey] = useState(allLocations[0].key);
+  const selectedKey = controlledKey || internalKey;
+  const setSelectedKey = onSelectKey || setInternalKey;
   const activeLoc = allLocations.find((l) => l.key === selectedKey) || allLocations[0];
 
   return (

@@ -13,6 +13,7 @@ import BookingParticipants, { BookingParticipantSummary } from './BookingPartici
 import {
   createParticipantDrafts,
   getBookingParticipants,
+  getParticipantFieldErrors,
   validateBookingParticipants,
   formatParticipantSummary,
   hasPackageCapacity
@@ -36,7 +37,14 @@ export default function BookingWizard({ packagePeople, setPackagePeople, partici
   const [submittedData, setSubmittedData] = useState(null);
   const [sending, setSending] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
+  const [showStep1Errors, setShowStep1Errors] = useState(false);
+  const [crmConsent, setCrmConsent] = useState(false);
   const [copied, setCopied] = useState(false);
+
+  const step1FieldErrors = React.useMemo(
+    () => (showStep1Errors ? getParticipantFieldErrors(participantDrafts, packagePeople) : []),
+    [showStep1Errors, participantDrafts, packagePeople]
+  );
 
   const handleCopyId = (idText) => {
     if (!idText) return;
@@ -149,12 +157,26 @@ export default function BookingWizard({ packagePeople, setPackagePeople, partici
   };
 
   const handleNext = () => {
+    if (step === 1) {
+      setShowStep1Errors(true);
+    }
     const error = validateCurrentStep();
     if (error) {
-      setErrorMessage(error);
+      if (step === 1) {
+        const allErrs = getParticipantFieldErrors(participantDrafts, packagePeople);
+        const invalidCount = allErrs.reduce((sum, item) => sum + (item.name ? 1 : 0) + (item.phone ? 1 : 0) + (item.email ? 1 : 0), 0);
+        setErrorMessage(
+          invalidCount > 1
+            ? `Please fix the ${invalidCount} highlighted fields above to continue.`
+            : error
+        );
+      } else {
+        setErrorMessage(error);
+      }
       return;
     }
     setErrorMessage('');
+    setShowStep1Errors(false);
 
     if (step === 2) {
       startPayment();
@@ -185,6 +207,8 @@ export default function BookingWizard({ packagePeople, setPackagePeople, partici
     setSubmittedData(null);
     setSending(false);
     setErrorMessage('');
+    setShowStep1Errors(false);
+    setCrmConsent(false);
   };
 
   const startPayment = async () => {
@@ -214,7 +238,7 @@ export default function BookingWizard({ packagePeople, setPackagePeople, partici
             key: order.razorpay.key,
             amount: order.razorpay.amount,
             currency: order.razorpay.currency || 'INR',
-            name: 'Fitness With Gomzi',
+            name: 'Fitness with Gomzi',
             description: `Health Score 100 check - ${packagePeople} ${packagePeople === 1 ? 'person' : 'people'}`,
             order_id: order.razorpay.order_id,
             prefill: { name: form.name, email: form.email, contact: form.phone },
@@ -261,11 +285,9 @@ export default function BookingWizard({ packagePeople, setPackagePeople, partici
 
     const bookingSubject = `Health Score 100 Paid Check - ${selectedBranchObj.name}`;
 
-    // Sending the booking is the visitor's agreement (the notice above the confirm button says so). Hand
-    // the typed details to the visitor tracker first: it sends them with the visit activity, so the CRM
-    // lead (platform 'website_visitor') exists before this booking joins it. Capped at 2.5s so a slow
-    // tracker never delays the booking itself.
-    if (typeof window !== 'undefined' && window.fgTracker && window.fgTracker.consentOnSubmit) {
+    // Only share optional site-visit activity with CRM if the user explicitly ticked the optional
+    // checkbox or previously consented; booking submission always works without tracking consent.
+    if (crmConsent && typeof window !== 'undefined' && window.fgTracker && window.fgTracker.consentOnSubmit) {
       try {
         await Promise.race([
           window.fgTracker.consentOnSubmit(
@@ -281,12 +303,12 @@ export default function BookingWizard({ packagePeople, setPackagePeople, partici
       } catch {}
     }
 
-    // Tie this booking to the visitor tracker's id so the CRM joins it to the same lead
-    // (the "website_visitor" lead) instead of creating a duplicate.
     const visitorId =
-      (typeof window !== 'undefined' && window.fgTracker && window.fgTracker.visitorId) ||
-      (typeof window !== 'undefined' && window.localStorage && (() => { try { return localStorage.getItem('fg_vid'); } catch { return null; } })()) ||
-      null;
+      crmConsent && typeof window !== 'undefined'
+        ? (window.fgTracker && window.fgTracker.visitorId) ||
+          (window.localStorage && (() => { try { return localStorage.getItem('fg_vid'); } catch { return null; } })()) ||
+          null
+        : null;
 
     const bookingData = {
       bookingId: generatedId,
@@ -474,6 +496,7 @@ export default function BookingWizard({ packagePeople, setPackagePeople, partici
                         onClick={() => {
                           setPackagePeople(item.people);
                           setErrorMessage('');
+                          setShowStep1Errors(false);
                         }}
                       >
                         {item.popular && <span className="pkg-badge">Most popular</span>}
@@ -516,6 +539,7 @@ export default function BookingWizard({ packagePeople, setPackagePeople, partici
               participants={participantDrafts.slice(0, packagePeople)}
               onChange={handleParticipantChange}
               disabled={sending}
+              fieldErrors={step1FieldErrors}
             />
           </>
         );
@@ -601,7 +625,7 @@ export default function BookingWizard({ packagePeople, setPackagePeople, partici
               <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                   <span style={{ fontSize: '13px', fontWeight: 600, color: 'var(--ink)' }}>
-                    Available Time Slots (Max {CONFIG.SLOT_CAPACITY} Persons Per Slot)
+                    Available Morning Time Slots
                   </span>
                   {slotsLoading && (
                     <span style={{ fontSize: '12px', color: 'var(--muted)', display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
@@ -625,32 +649,16 @@ export default function BookingWizard({ packagePeople, setPackagePeople, partici
                         disabled={isUnavailable || sending || slotsLoading}
                         aria-pressed={slot === t}
                         onClick={() => setSlot(t)}
-                        title={
-                          isFull
-                            ? `Full: ${booked}/${capacity} booked`
-                            : isUnavailable
-                            ? `${seatsLeft} places left; your package needs ${packagePeople}`
-                            : `${seatsLeft} of ${capacity} seats remaining`
-                        }
                       >
                         <b>{t}</b>
-                        <div className="slot-fulfillment">
-                          <span
-                            className={`slot-count-badge ${
-                              isUnavailable ? 'full' : booked > 0 ? 'partial' : 'empty'
-                            }`}
-                          >
-                            {booked} / {capacity} Booked
-                          </span>
-                        </div>
                         <small className="slot-availability-text">
                           {isFull
-                            ? `${capacity} / ${capacity} Full`
+                            ? 'Full'
                             : isUnavailable
                             ? `Not enough places for ${packagePeople} people`
-                            : seatsLeft === 1
-                            ? 'Only 1 seat left'
-                            : `${seatsLeft} seats left`}
+                            : seatsLeft <= 3
+                            ? `Only ${seatsLeft} left`
+                            : 'Available'}
                         </small>
                       </button>
                     );
@@ -677,7 +685,7 @@ export default function BookingWizard({ packagePeople, setPackagePeople, partici
     );
 
     const mapSearchUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-      `Fitness With Gomzi ${selectedBranchObj.name} ${selectedBranchObj.addr}`
+      `Fitness with Gomzi ${selectedBranchObj.name} ${selectedBranchObj.addr}`
     )}`;
 
     return (
@@ -1264,7 +1272,7 @@ export default function BookingWizard({ packagePeople, setPackagePeople, partici
             </div>
           )}
 
-          <SubmitNotice />
+          <SubmitNotice crmConsent={crmConsent} onCrmConsentChange={setCrmConsent} disabled={sending} />
 
           <div className="navrow">
             {step > 1 ? (

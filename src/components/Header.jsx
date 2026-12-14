@@ -1,17 +1,25 @@
 import React, { useEffect, useRef, useState } from 'react';
 
 const NAV_ITEMS = [
-  { href: '#included', label: 'What’s included' },
-  { href: '#packages', label: 'Packages' },
-  { href: '#how', label: 'How it works' },
-  { href: '#branches', label: 'Branches' },
-  { href: '#faq', label: 'FAQ' }
+  { href: '/#included', label: 'What’s included' },
+  { href: '/#packages', label: 'Packages' },
+  { href: '/#how', label: 'How it works' },
+  { href: '/#branches', label: 'Branches' },
+  { href: '/#faq', label: 'FAQ' }
 ];
 
-export default function Header() {
+export default function Header({ onNavigate }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const headerRef = useRef(null);
   const menuButtonRef = useRef(null);
+
+  const handleLinkClick = (event, target) => {
+    setMenuOpen(false);
+    if (onNavigate) {
+      event.preventDefault();
+      onNavigate(target);
+    }
+  };
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -26,13 +34,16 @@ export default function Header() {
     };
     const desktop = window.matchMedia('(min-width: 1061px)');
     const closeOnDesktop = () => { if (desktop.matches) setMenuOpen(false); };
+    const closeOnHashChange = () => setMenuOpen(false);
     document.addEventListener('pointerdown', closeOutside);
     document.addEventListener('keydown', closeOnEscape);
     desktop.addEventListener('change', closeOnDesktop);
+    window.addEventListener('hashchange', closeOnHashChange);
     return () => {
       document.removeEventListener('pointerdown', closeOutside);
       document.removeEventListener('keydown', closeOnEscape);
       desktop.removeEventListener('change', closeOnDesktop);
+      window.removeEventListener('hashchange', closeOnHashChange);
     };
   }, [menuOpen]);
 
@@ -40,20 +51,20 @@ export default function Header() {
     <header ref={headerRef} className="top">
       <div className="wrap nav">
         <a
-          href="#top"
+          href="/#top"
           className="nav-brand"
           aria-label="Fitness with Gomzi home"
-          onClick={() => setMenuOpen(false)}
+          onClick={(e) => handleLinkClick(e, '/#top')}
         >
           <img
             src="/logo.png"
-            alt="Gomzi – Rapid Fitness Transformer"
+            alt="Fitness with Gomzi"
           />
         </a>
 
         <nav className="nav-links hide-sm" aria-label="Main">
           {NAV_ITEMS.map((item) => (
-            <a key={item.href} href={item.href}>
+            <a key={item.href} href={item.href} onClick={(e) => handleLinkClick(e, item.href)}>
               {item.label}
             </a>
           ))}
@@ -83,8 +94,8 @@ export default function Header() {
 
           <a
             className="btn btn-primary nav-book-btn"
-            href="#book"
-            onClick={() => setMenuOpen(false)}
+            href="/#book"
+            onClick={(e) => handleLinkClick(e, '/#book')}
           >
             Book a check
           </a>
@@ -133,7 +144,7 @@ export default function Header() {
         </div>
         <div className="mobile-nav-items">
           {NAV_ITEMS.map((item) => (
-            <a key={item.href} href={item.href} onClick={() => setMenuOpen(false)}>
+            <a key={item.href} href={item.href} onClick={(e) => handleLinkClick(e, item.href)}>
               <span>{item.label}</span>
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg>
             </a>

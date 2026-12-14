@@ -12,7 +12,7 @@ export const CONFIG = {
 export const HEALTH_SCORE_PACKAGES = [
   { people: 1, amount: 999, label: 'Single', description: '1 Person' },
   { people: 2, amount: 1499, label: 'Couple', description: '2 People', popular: true },
-  { people: 4, amount: 2799, label: 'Family', description: '4 People only' }
+  { people: 4, amount: 2799, label: 'Family', description: 'For 4 people' }
 ];
 
 export const BRANCHES = [
@@ -142,7 +142,7 @@ export const FAQS = [
     a: 'Packages are ₹999 for 1 person, ₹1,499 for 2 people and ₹2,799 for 4 people. Payment is required to confirm the appointment.'
   },
   {
-    q: 'Will I be forced to buy anything?',
+    q: 'Is there any pressure to buy a program?',
     a: 'No. Your report is yours to keep. If you want help improving your score, our team can explain the options, and the choice is completely yours.'
   },
   {
@@ -151,7 +151,7 @@ export const FAQS = [
   },
   {
     q: 'Which lab runs the blood test?',
-    a: 'Samples are collected and processed by our certified partner lab, [PARTNER LAB NAME].'
+    a: 'Blood samples are collected and processed by our certified diagnostic partner lab.'
   },
   {
     q: 'When will I get my full report?',
@@ -185,5 +185,5 @@ export function getDaysList(daysAhead = CONFIG.DAYS_AHEAD, closedDays = CONFIG.C
 }
 
 export function getGoogleMapsUrl(address) {
-  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('Fitness With Gomzi ' + address)}`;
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('Fitness with Gomzi ' + address)}`;
 }

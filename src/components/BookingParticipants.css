@@ -63,6 +63,44 @@
   background: var(--bg-soft);
 }
 
+.booking-person .field input[aria-invalid="true"] {
+  border-color: #DC2626;
+  background: #FEF2F2;
+}
+
+.booking-person .field input[aria-invalid="true"]:focus {
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.16);
+}
+
+.field-error-msg {
+  font-size: 12px;
+  font-weight: 600;
+  color: #B91C1C;
+  line-height: 1.35;
+}
+
+.booking-crm-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.booking-crm-consent input {
+  width: 17px;
+  height: 17px;
+  margin: 2px 0 0;
+  flex-shrink: 0;
+  accent-color: var(--deep);
+}
+
 .booking-party-summary {
   padding: 16px;
   border: 1px solid var(--line);

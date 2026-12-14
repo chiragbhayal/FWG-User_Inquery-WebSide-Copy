@@ -12,10 +12,10 @@ export default function HeroHealthPreview() {
     <figure className="hero-visual health-hero-preview">
       <div className="hero-photo-frame health-preview-photo">
         <img
-          src="/images/comprehensive-health-assessment.png"
+          src="/images/comprehensive-health-assessment.webp"
           alt="Health check categories: blood test, body composition, vitals, strength test, posture and mobility, balance and lungs, and expert counselling"
-          width="1254"
-          height="1254"
+          width="1050"
+          height="1050"
           fetchPriority="high"
         />
       </div>
@@ -42,7 +42,7 @@ export default function HeroHealthPreview() {
               <small>9 years older than actual age</small>
             </div>
           </div>
-          <span className="health-preview-sample">SAMPLE</span>
+          <span className="health-preview-sample">SAMPLE REPORT</span>
         </div>
 
         <div className="hero-hud-metrics">
