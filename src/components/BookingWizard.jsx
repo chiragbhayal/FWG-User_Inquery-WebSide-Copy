@@ -776,7 +776,7 @@ export default function BookingWizard({ packagePeople, setPackagePeople, partici
               <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
                 <h3 style={{ margin: 0, fontSize: '28px', color: 'var(--ink)' }}>You’re booked, {firstName}!</h3>
                 <span style={{ fontSize: '15px', lineHeight: 1.5, color: 'var(--muted)' }}>
-                  Check your email for confirmation and join our WhatsApp community for further updates and important instructions.
+                  Your payment receipt will be sent to your email and WhatsApp. Join our WhatsApp community for further updates and important instructions.
                 </span>
               </div>
             </div>

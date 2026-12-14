@@ -66,7 +66,7 @@ export const OPTS = {
     'Fat loss',
     'Muscle gain',
     'Better stamina',
-    'Manage sugar / BP',
+    'Manage blood sugar / BP',
     'PCOS or thyroid',
     'General health check',
     'Bodybuilding / prep',
@@ -115,7 +115,7 @@ export const TARGET_AUDIENCE = [
     desc: 'PCOS, thyroid, hair fall, fatigue or low haemoglobin.'
   },
   {
-    title: 'Sugar, BP & cholesterol',
+    title: 'Blood Sugar, BP & cholesterol',
     desc: 'Diabetic, pre-diabetic or with a family history of heart issues.'
   },
   {

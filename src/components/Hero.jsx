@@ -3,7 +3,7 @@ import { HEALTH_SCORE_PACKAGES } from '../data/constants';
 import HeroHealthPreview from './HeroHealthPreview';
 import './HealthLanding.css';
 
-const BLOOD_CHECKS = ['Sugar & HbA1c', 'Cholesterol', 'Thyroid', 'Liver & Kidney', 'Vitamin D & B12'];
+const BLOOD_CHECKS = ['Blood Sugar & HbA1c', 'Cholesterol', 'Thyroid', 'Liver & Kidney', 'Vitamin D & B12'];
 
 export default function Hero() {
   const startingPrice = Math.min(...HEALTH_SCORE_PACKAGES.map((item) => item.amount));

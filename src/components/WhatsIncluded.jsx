@@ -2,7 +2,7 @@ import React from 'react';
 import HealthCheckIcon from './HealthCheckIcon';
 import { useReveal } from '../hooks/useReveal';
 
-const BLOOD_MARKERS = ['Sugar', 'HbA1c', 'Cholesterol', 'Liver', 'Kidney', 'Thyroid', 'Vitamin D', 'B12'];
+const BLOOD_MARKERS = ['Blood Sugar', 'HbA1c', 'Cholesterol', 'Liver', 'Kidney', 'Thyroid', 'Vitamin D', 'B12'];
 
 const CHECK_ITEMS = [
   {
@@ -10,7 +10,7 @@ const CHECK_ITEMS = [
     step: '01',
     title: 'Blood test',
     badge: '35 pts',
-    desc: 'Sugar, HbA1c, cholesterol, liver, kidney, thyroid, Vitamin D, B12 and more, by a certified partner lab.',
+    desc: 'Blood Sugar, HbA1c, cholesterol, liver, kidney, thyroid, Vitamin D, B12 and more, by a certified partner lab.',
   },
   {
     id: 'body',

@@ -196,7 +196,7 @@ export function createHealthScorePDF(data = {}) {
     body: [
       ['Station 01', '00:00 - 05:00 min', 'Rapid Vitals & BP Check', 'Resting HR, SpO2, Blood Pressure', 'Hemodynamic Baseline'],
       ['Station 02', '05:00 - 10:00 min', 'Full Body BIA Composition', '4-Frequency Segmental BIA', 'Visceral Fat & Muscle Mass'],
-      ['Station 03', '10:00 - 15:00 min', 'Fasting Lipid & Gluco Check', 'Capillary Point-of-Care Blood', 'Fasting Sugar & Lipids'],
+    ['Station 03', '10:00 - 15:00 min', 'Fasting Lipid & Gluco Check', 'Capillary Point-of-Care Blood', 'Fasting Blood Sugar & Lipids'],
       ['Station 04', '15:00 - 20:00 min', 'Pulmonary Lung Spirometry', 'Digital Peak Flow (PEF) & FVC', 'Respiratory Capacity'],
       ['Station 05', '20:00 - 25:00 min', '3D Orthopedic Spine Posture', 'AI Biomechanical Vision Scan', 'Postural & Spinal Deviations'],
       ['Station 06', '25:00 - 30:00 min', 'VO2 Max Aerobic Capacity', 'Sub-Maximal Treadmill Protocol', 'Cardiorespiratory Score'],
